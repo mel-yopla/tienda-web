@@ -9,14 +9,16 @@ type Product = {
   created_at: Date;
 };
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
-    fetch('http://localhost:3000/products')
+    fetch(`${API_URL}/products`)
       .then((response) => response.json())
       .then((data) => setProducts(data));
-  });
+  }, []);
 
   return (
     <>
